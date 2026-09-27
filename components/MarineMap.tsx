@@ -251,17 +251,21 @@ function esc(value: unknown) {
 
 
 const currentLocationIcon = L.divIcon({
-
   className: "",
-
-  html: `<div style="width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-size:26px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))">📍</div>`,
-
-  iconSize: [28, 28],
-
-  iconAnchor: [14, 28],
-
-  popupAnchor: [0, -28],
-
+  html: `
+    <div style="
+      width:14px;
+      height:14px;
+      border-radius:50%;
+      background:#2563eb;
+      border:3px solid white;
+      box-shadow:
+        0 0 0 4px rgba(37,99,235,0.25),
+        0 2px 6px rgba(0,0,0,0.35);
+    "></div>
+  `,
+  iconSize: [20, 20],
+  iconAnchor: [10, 10],
 });
 
 
@@ -559,7 +563,7 @@ export default function MarineMap() {
 
 
     L.marker([latitude, longitude], {
-  icon: hazardIcon,
+  icon: currentLocationIcon,
   zIndexOffset: 1000,
 })
 
@@ -1642,193 +1646,7 @@ export default function MarineMap() {
 
 
 
-      <div
-
-        style={{
-
-          position: "absolute",
-
-          left: "50%",
-
-          bottom: "14px",
-
-          transform: "translateX(-50%)",
-
-          zIndex: 1000,
-
-          width: "min(720px, calc(100% - 28px))",
-
-          maxWidth: "720px",
-
-          minWidth: "0",
-
-          background: "rgba(6,17,31,.97)",
-
-          color: "#fff",
-
-          padding: "10px 14px",
-
-          borderRadius: "10px",
-
-          boxShadow:
-
-            "0 4px 16px rgba(0,0,0,.28)",
-
-          fontSize: "11px",
-
-          boxSizing: "border-box",
-
-        }}
-
-      >
-
-        <div
-
-          style={{
-
-            fontWeight: 800,
-
-            fontSize: "12px",
-
-            marginBottom: "5px",
-
-          }}
-
-        >
-
-          Timeline
-
-        </div>
-
-
-
-        <input
-
-          type="range"
-
-          min="0"
-
-          max="24"
-
-          step="2"
-
-          aria-label="Map timeline"
-
-          style={{
-
-            width: "100%",
-
-            cursor: "pointer",
-
-          }}
-
-          value={timelineHour}
-
-          onChange={(event) => {
-
-            setTimelineHour(
-
-              Number(event.currentTarget.value)
-
-            );
-
-          }}
-
-        />
-
-
-
-        <div
-
-          style={{
-
-            display: "flex",
-
-            justifyContent: "space-between",
-
-            marginTop: "3px",
-
-            opacity: 0.9,
-
-          }}
-
-        >
-
-          <span>Now</span>
-
-          <span>6h</span>
-
-          <span>12h</span>
-
-          <span>18h</span>
-
-          <span>24h</span>
-
-        </div>
-
-
-
-        <div
-
-          style={{
-
-            marginTop: "3px",
-
-            opacity: 0.9,
-
-          }}
-
-        >
-
-          Selected:{" "}
-
-          <strong>
-
-            {timelineHour === 0
-
-              ? "Now"
-
-              : `+${timelineHour}h`}
-
-          </strong>
-
-
-
-          {timelineLoading
-
-            ? " · Loading forecast…"
-
-            : timelineData
-
-            ? " · Forecast loaded"
-
-            : " · Forecast unavailable"}
-
-        </div>
-
-
-
-        <div
-
-          style={{
-
-            marginTop: "2px",
-
-            opacity: 0.65,
-
-          }}
-
-        >
-
-          Wind, precipitation
-
-          probability and waves update to
-
-          the selected forecast hour.
-
-        </div>
-
-      </div>
+      
 
     </div>
 

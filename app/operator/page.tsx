@@ -82,7 +82,9 @@ function Sidebar() {
 
               <span>{item.label}</span>
 
-              {item.badge && <span className="badge">{item.badge}</span>}
+             {item.badge !== undefined && (
+  <span className="badge">{item.badge}</span>
+)}
             </Link>
           );
         })}

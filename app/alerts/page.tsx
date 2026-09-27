@@ -229,9 +229,9 @@ function Sidebar({ alertCount, location }: { alertCount: number; location: strin
             >
               <span className="nav-icon"><Icon size={19} /></span>
               <span>{item.label}</span>
-              {item.badge !== undefined && item.badge > 0 && (
-                <span className="badge">{item.badge}</span>
-              )}
+             {item.badge !== undefined && (
+  <span className="badge">{item.badge}</span>
+)}
             </Link>
           );
         })}

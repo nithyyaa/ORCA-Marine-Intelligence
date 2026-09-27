@@ -90,9 +90,9 @@ function Sidebar() {
 
               <span>{item.label}</span>
 
-              {item.badge && (
-                <span className="badge">{item.badge}</span>
-              )}
+              {item.badge !== undefined && (
+  <span className="badge">{item.badge}</span>
+)}
             </Link>
           );
         })}
@@ -855,9 +855,7 @@ function LowerCards({ data }: { data: DashboardData | null }) {
           </span>
         </div>
 
-        <div className="more">
-          More Details →
-        </div>
+       
       </InfoCard>
 
       <InfoCard
@@ -902,9 +900,7 @@ function LowerCards({ data }: { data: DashboardData | null }) {
           </span>
         </div>
 
-        <div className="more">
-          More Details →
-        </div>
+        
       </InfoCard>
 
       <InfoCard
@@ -943,9 +939,7 @@ function LowerCards({ data }: { data: DashboardData | null }) {
           </span>
         </div>
 
-        <div className="more">
-          More Details →
-        </div>
+       
       </InfoCard>
     </div>
   );
